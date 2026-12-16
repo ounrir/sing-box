@@ -1,0 +1,33 @@
+name: Update rule sets
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * 1'
+
+permissions:
+  contents: write
+
+concurrency: update-rule-sets
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install sing-box
+        run: |
+          archive=sing-box-1.14.9-linux-amd64
+          curl -fsSL --retry 3 "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/$archive.tar.gz" -o sb.tar.gz
+          echo '24cadd90f6907ea0c5786a7dd61a3bfc1aa6b6fd0c4455fcf8737b57f6018f33  sb.tar.gz' | sha256sum --check
+          tar -xzf sb.tar.gz "$archive/sing-box"
+          echo "$PWD/$archive" >> "$GITHUB_PATH"
+      - run: python3 build.py
+      - name: Commit changed binaries
+        run: |
+          git add china.srs adguard.srs
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update sing-box rule sets'
+          git push
