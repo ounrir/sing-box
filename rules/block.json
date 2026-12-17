@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain": [
+        "ntp.nasa.gov",
+        "av.samsungiotcloud.cn"
+      ],
+      "domain_suffix": [
+        "jddebug.com"
+      ]
+    },
+    {
+      "type": "logical",
+      "mode": "and",
+      "rules": [
+        {
+          "domain_suffix": "chat.bilibili.com"
+        },
+        {
+          "domain_keyword": "tracker"
+        }
+      ]
+    }
+  ]
+}

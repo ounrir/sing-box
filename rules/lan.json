@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "lan",
+        "arpa",
+        "local",
+        "localhost"
+      ],
+      "domain_regex": [
+        "^[^.]+$"
+      ]
+    }
+  ]
+}

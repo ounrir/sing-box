@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "aaplimg.com",
+        "apple-mapkit.com",
+        "apple-cloudkit.com",
+        "itunes.com",
+        "icloud-content.com",
+        "me.com",
+        "mzstatic.com"
+      ],
+      "domain_keyword": [
+        "apple.com",
+        "icloud.com"
+      ]
+    }
+  ]
+}

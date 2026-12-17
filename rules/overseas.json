@@ -1,0 +1,48 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "tw",
+        "jp",
+        "ru",
+        "goog",
+        "gvt1.com",
+        "gvt2.com",
+        "gmail.com",
+        "ggpht.cn",
+        "ggpht.com",
+        "gstatic.com",
+        "yimg.com",
+        "ytimg.com",
+        "youtube.com",
+        "instagram.com",
+        "cdninstagram.com",
+        "fbcdn.com",
+        "fbcdn.net",
+        "openai.com",
+        "chatgpt.com",
+        "oaistatic.com",
+        "oaiusercontent.com",
+        "claude.ai",
+        "anthropic.com",
+        "t.co",
+        "x.ai",
+        "x.com",
+        "grok.com",
+        "twimg.com",
+        "twitter.com",
+        "twitch.tv",
+        "twitch.com",
+        "github.com",
+        "githubusercontent.com"
+      ],
+      "domain_keyword": [
+        "google",
+        "tiktok",
+        "discord",
+        "facebook"
+      ]
+    }
+  ]
+}
