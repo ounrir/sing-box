@@ -1,19 +1,23 @@
-"""Build both rule sets with the sing-box CLI."""
+"""Build domain and IP rule sets with the sing-box CLI."""
 import json
 import re
 import subprocess
 import sys
 from collections import defaultdict
+from ipaddress import collapse_addresses
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import maxminddb
+
 SOURCES = {
-    "china": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+    "geosite-cn": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
     "adguard": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+    "geoip-cn": "https://raw.githubusercontent.com/NobyDa/geoip/release/Private-GeoIP-CN.mmdb",
 }
 
 
-def china(lines):
+def geosite_cn(lines):
     domains = set()
     for line in lines:
         line = line.strip()
@@ -83,13 +87,32 @@ def adguard(lines):
     return [rule(important), normal] if important else [normal]
 
 
+def geoip_cn(path):
+    networks = {4: [], 6: []}
+    with maxminddb.open_database(str(path)) as database:
+        for network, record in database:
+            if record.get("country", {}).get("iso_code") == "CN":
+                networks[network.version].append(network)
+
+    cidrs = []
+    for version, ranges in networks.items():
+        if not ranges:
+            raise ValueError(f"No CN IPv{version} networks in GeoIP database")
+        cidrs.extend(map(str, collapse_addresses(ranges)))
+    return [{"ip_cidr": cidrs}]
+
+
 def build():
+    text_converters = {"geosite-cn": geosite_cn, "adguard": adguard}
     with TemporaryDirectory(dir=".") as tmp:
-        for name, convert in [("china", china), ("adguard", adguard)]:
-            raw = Path(tmp, name + ".txt")
-            subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", raw, SOURCES[name]], check=True)
-            with raw.open(encoding="utf-8-sig") as lines:
-                rules = convert(lines)
+        for name, url in SOURCES.items():
+            raw = Path(tmp, name + Path(url).suffix)
+            subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", raw, url], check=True)
+            if name == "geoip-cn":
+                rules = geoip_cn(raw)
+            else:
+                with raw.open(encoding="utf-8-sig") as lines:
+                    rules = text_converters[name](lines)
             source = raw.with_suffix(".json")
             source.write_text(json.dumps({"version": 3, "rules": rules}), encoding="utf-8")
             subprocess.run(["sing-box", "rule-set", "compile", "-o", raw.with_suffix(".srs"), source],

@@ -22,10 +22,14 @@ jobs:
           echo '24cadd90f6907ea0c5786a7dd61a3bfc1aa6b6fd0c4455fcf8737b57f6018f33  sb.tar.gz' | sha256sum --check
           tar -xzf sb.tar.gz "$archive/sing-box"
           echo "$PWD/$archive" >> "$GITHUB_PATH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install maxminddb==3.3.0
       - run: python3 build.py
       - name: Commit changed binaries
         run: |
-          git add china.srs adguard.srs
+          git add geosite-cn.srs adguard.srs geoip-cn.srs
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
