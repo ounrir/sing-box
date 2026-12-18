@@ -4,64 +4,54 @@
     {
       "domain_suffix": [
         "cn",
-        "qq.com",
-        "tenpay.com",
-        "myqcloud.com",
-        "msstatic.com",
-        "servicewechat.com",
-        "aliapp.org",
-        "aliyun.com",
-        "alicdn.com",
-        "alibaba.com",
-        "aliyuncs.com",
-        "ele.me",
-        "elemecdn.com",
-        "tanx.com",
-        "koubei.com",
-        "taobao.com",
-        "taopiaopiao.com",
-        "huya.com",
-        "hdslb.com",
-        "biliapi.net",
-        "biliimg.com",
-        "bilibili.com",
-        "biligame.com",
-        "bilivideo.com",
-        "bdurl.net",
-        "bytetos.com",
-        "bytecdn.com",
-        "byteimg.com",
-        "bytedance.com",
-        "bytedance.net",
-        "baidu.com",
-        "bdimg.com",
-        "bcebos.com",
-        "bdstatic.com",
-        "baidustatic.com",
-        "jd.com",
-        "360buyimg.com",
-        "zhihu.com",
-        "zhimg.com",
-        "douban.com",
-        "doubanio.com",
-        "xhscdn.com",
-        "xiaohongshu.com",
-        "amap.com",
-        "autonavi.com",
-        "weibo.com",
-        "weibocdn.com",
-        "meituan.com",
-        "meituan.net",
-        "sankuai.com",
-        "dianping.com",
-        "chinamobile.com"
+        "apple.co",
+        "apple.com",
+        "aaplimg.com",
+        "itunes.com",
+        "icloud.com",
+        "icloud-content.com",
+        "me.com",
+        "mzstatic.com",
+        "apple-mapkit.com",
+        "apple-cloudkit.com",
+        "apple-dns.net",
+        "cdn-apple.com",
+        "steamserver.net",
+        "steamcontent.com"
       ],
       "domain_keyword": [
-        "douyin",
-        "samsung",
-        "alipay",
-        ".tmall.",
-        "tencent"
+        "alibaba",
+        "samsung"
+      ],
+      "ip_cidr": [
+        "17.0.0.0/8",
+        "57.102.0.0/15",
+        "65.199.22.0/23",
+        "139.178.128.0/18",
+        "144.178.0.0/18",
+        "2403:300::/32",
+        "2620:0:1b00::/48",
+        "2620:149::/32",
+        "2a01:b740::/32",
+        "2a01:b747::/32"
+      ]
+    },
+    {
+      "type": "logical",
+      "mode": "and",
+      "rules": [
+        {
+          "domain_suffix": [
+            "akadns.net",
+            "edgekey.net"
+          ]
+        },
+        {
+          "domain_keyword": [
+            "apple",
+            "icloud"
+          ]
+        }
       ]
     }
   ]
